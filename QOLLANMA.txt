@@ -1,0 +1,48 @@
+SLAUGHTER v5 — QO'LLANMA
+
+A) YANGILASH (Netlify'ga allaqachon qo'ygan bo'lsangiz)
+1. SLAUGHTER.zip ni oching.
+2. MUHIM: eski papkangizdagi o'zingiz sozlagan config.js faylini yangi papkaga nusxalang.
+   (Zip ichida config.js yo'q, sozlamangiz ustidan yozilib ketmasligi uchun.)
+3. app.netlify.com → saytingiz → Deploys → papkani tashlang.
+4. Firebase → Authentication → Sign-in method → Email/Password → Enable → Save.
+   (Busiz "Login va parol o'rnatish" ishlamaydi. "Email link" kerak emas.)
+5. Sahifani ikki marta yangilang (eski nusxa keshda qolgan bo'lishi mumkin).
+
+B) BIRINCHI MARTA SOZLASH
+1. console.firebase.google.com → "Create a project".
+2. Web ilova (</> belgisi) qo'shing, "firebaseConfig = {...}" ni oling.
+3. config.example.js ni config.js deb nomlang va ichiga yozing:
+      window.SLAUGHTER_FIREBASE = { apiKey: "...", authDomain: "...", projectId: "...", appId: "..." };
+4. Authentication → Sign-in method → Google → Enable. Email/Password → Enable.
+5. Firestore Database → Create database. "Rules" bo'limiga qo'ying va Publish:
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+  }
+}
+
+6. Barcha fayllarni (index.html, config.js, manifest.json, sw.js, ikonkalar) app.netlify.com/drop ga tashlang.
+7. Sayt manzilini (nomi.netlify.app) Firebase → Authentication → Settings → Authorized domains ga qo'shing.
+8. Havolani Chrome yoki Safari'da oching (Telegram/Instagram ichidagi brauzerda Google kirish ishlamaydi).
+
+C) AKKAUNT QANDAY ISHLAYDI
+- Birinchi Google kirish: 50 000 olmos, Oltin Desert Eagle, [PRO] (bir marta).
+- Profil → Login va Parol o'rnatish: +50 olmos va 2 granata (bir marta).
+- Boshqa qurilmada: KIRISH → login, parol.
+- Parol Firestore'ga yozilmaydi: uni Firebase Authentication shifrlab saqlaydi. Firestore'da faqat login nomi turadi.
+- Parol unutilsa: Google bilan kirib, yangisini o'rnatasiz. Agar tizim qayta kirishni so'rasa,
+  chiqib qayta kiring.
+
+D) BILIB QO'YING
+- Tanga, olmos va bonuslar o'yinchining brauzerida hisoblanadi. Bilimdon odam ularni o'zgartira oladi.
+  Do'stlar o'yini uchun yetarli, lekin pulli savdo uchun yaroqli emas (buning uchun server kerak).
+- Ikkala o'yinchi ham yangi versiyada bo'lishi shart (eski versiya bilan xonada uchrashmaydi).
+
+E) BOSHQARUV
+WASD yurish · sichqoncha nishon · chap tugma otish · o'ng tugma pritsel · R o'qlash · Space sakrash ·
+C cho'kish · F qurolni ko'rish · T stiker · 1-3 qurol · G/4 granata · H/5 medkit · V/6 zirh · B arsenal · Tab hisob · Esc pauza
