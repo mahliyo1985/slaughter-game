@@ -1,48 +1,38 @@
-SLAUGHTER v5 — QO'LLANMA
+SLAUGHTER v7 — QO'LLANMA
 
-A) YANGILASH (Netlify'ga allaqachon qo'ygan bo'lsangiz)
-1. SLAUGHTER.zip ni oching.
-2. MUHIM: eski papkangizdagi o'zingiz sozlagan config.js faylini yangi papkaga nusxalang.
-   (Zip ichida config.js yo'q, sozlamangiz ustidan yozilib ketmasligi uchun.)
-3. app.netlify.com → saytingiz → Deploys → papkani tashlang.
-4. Firebase → Authentication → Sign-in method → Email/Password → Enable → Save.
-   (Busiz "Login va parol o'rnatish" ishlamaydi. "Email link" kerak emas.)
-5. Sahifani ikki marta yangilang (eski nusxa keshda qolgan bo'lishi mumkin).
+A) YUKLASH (GitHub Pages)
+1. ZIP ni oching. Fayllar: index.html, config.js, sw.js, manifest.json, icon-192.png, icon-512.png, firestore.rules.
+2. GitHub'da yangi Public repository oching, shu fayllarni (papkani emas) yuklang, Settings -> Pages -> main / root.
+3. 3D modellar https://mahliyo1985.github.io/game-uchun/ dan yuklanadi (o'yin birinchi ochilganda internet kerak, keyin brauzer keshlaydi).
+   Boshqa joyga ko'chirsangiz: config.js ga  window.SLAUGHTER_GLB_BASE='https://MANZIL/';  qo'shing.
+   Modelni noto'g'ri burilgan bo'lsa:  window.SLAUGHTER_GLB_FIX={'awp.glb':{rotY:180,scale:1.1}};
 
-B) BIRINCHI MARTA SOZLASH
-1. console.firebase.google.com → "Create a project".
-2. Web ilova (</> belgisi) qo'shing, "firebaseConfig = {...}" ni oling.
-3. config.example.js ni config.js deb nomlang va ichiga yozing:
-      window.SLAUGHTER_FIREBASE = { apiKey: "...", authDomain: "...", projectId: "...", appId: "..." };
-4. Authentication → Sign-in method → Google → Enable. Email/Password → Enable.
-5. Firestore Database → Create database. "Rules" bo'limiga qo'ying va Publish:
+B) FIREBASE
+1. Authentication -> Settings -> Authorized domains: saytingiz domenini qo'shing. Sign-in method: Google va Email/Password yoqilsin.
+2. Firestore -> Rules: firestore.rules faylidagi matnni qo'yib Publish qiling (Player ID, UC sovg'alari va admin panel shunga bog'liq).
 
-rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-    match /users/{uid} {
-      allow read, write: if request.auth != null && request.auth.uid == uid;
-    }
-  }
-}
+C) CREATOR / ADMIN (bobur_prime)
+- Parol kodda YOZILMAGAN. O'yinda Google bilan kiring -> Sozlamalar -> Akkaunt -> login: bobur_prime va O'ZINGIZ tanlagan parolni o'rnating.
+  Bu login birinchi bo'lib siz ro'yxatdan o'tishingiz shart, aks holda boshqa odam band qilishi mumkin.
+  Suhbatda yozilgan parolni (85111417B) hozir o'zgartiring: u endi ochiq.
+- Kirgach: barcha qurol, kiyim, skin ochiladi, [CREATOR] nishoni, killfeedda ismingiz oltin rangda. UC/XP odatdagidek yig'iladi.
+- Profil -> "ADMIN UC PANEL": do'st ID si + miqdor -> Yuborish. Do'st onlayn bo'lsa UC darhol tushadi, bo'lmasa keyingi kirishda.
+- Har o'yinchining ID si (500101 dan) Profil oynasida, "Nusxalash" tugmasi bilan.
+- Do'kon -> "ADMIN ORQALI UC OLISH" -> https://t.me/bo1_prime
 
-6. Barcha fayllarni (index.html, config.js, manifest.json, sw.js, ikonkalar) app.netlify.com/drop ga tashlang.
-7. Sayt manzilini (nomi.netlify.app) Firebase → Authentication → Settings → Authorized domains ga qo'shing.
-8. Havolani Chrome yoki Safari'da oching (Telegram/Instagram ichidagi brauzerda Google kirish ishlamaydi).
-
-C) AKKAUNT QANDAY ISHLAYDI
-- Birinchi Google kirish: 50 000 olmos, Oltin Desert Eagle, [PRO] (bir marta).
-- Profil → Login va Parol o'rnatish: +50 olmos va 2 granata (bir marta).
-- Boshqa qurilmada: KIRISH → login, parol.
-- Parol Firestore'ga yozilmaydi: uni Firebase Authentication shifrlab saqlaydi. Firestore'da faqat login nomi turadi.
-- Parol unutilsa: Google bilan kirib, yangisini o'rnatasiz. Agar tizim qayta kirishni so'rasa,
-  chiqib qayta kiring.
-
-D) BILIB QO'YING
-- Tanga, olmos va bonuslar o'yinchining brauzerida hisoblanadi. Bilimdon odam ularni o'zgartira oladi.
-  Do'stlar o'yini uchun yetarli, lekin pulli savdo uchun yaroqli emas (buning uchun server kerak).
-- Ikkala o'yinchi ham yangi versiyada bo'lishi shart (eski versiya bilan xonada uchrashmaydi).
+D) YANGI
+- UC yagona valyuta. Boshlang'ich 50 000 UC.
+- Haqiqiy GLB: qurollar, qo'llar, askarlar, 5 ta GLB xarita (Cho'l qal'asi, Tungi baza, Qorli qishloq, Vayrona shahar, Erangel Maydoni).
+- Air Drop (parashyutli quti, E yoki DROP tugmasi), transport (Tungi baza, Qorli qishloq, Vayrona shahar: E yoki MINISH/TUSHISH),
+  Molotov, Energetik (X / 7), Medkit (H).
+- Maxsus bo'lim va 7 kunlik sovrinlarda M4 Glacier, Katana, Golden Deagle va boshqalar.
 
 E) BOSHQARUV
-WASD yurish · sichqoncha nishon · chap tugma otish · o'ng tugma pritsel · R o'qlash · Space sakrash ·
-C cho'kish · F qurolni ko'rish · T stiker · 1-3 qurol · G/4 granata · H/5 medkit · V/6 zirh · B arsenal · Tab hisob · Esc pauza
+WASD · sichqoncha · chap tugma otish · o'ng tugma pritsel · R o'qlash · Space sakrash · C cho'kish · E drop/transport · G granata · H medkit · V zirh · X energetik · F qurol ko'rish
+Telefon: Sozlamalar -> Boshqaruv -> "Ekran tugmalarini joylashtirish" (yangi tugmalar ham shu yerda).
+
+F) BILIB QO'YING
+- UC va bonuslar o'yinchi brauzerida hisoblanadi: do'stlar o'yini uchun yetarli, pulli savdo uchun emas.
+- Modellar PUBG Mobile / Standoff 2 asosidagi: ommaviy yoki tijoriy chiqarishda mualliflik huquqiga e'tibor bering.
+- Askar modellari qotib turgan (T-pose) holatda: repodagi fayllarda skelet animatsiyasi yo'q.
+- 3D model yuklanmasa, o'yin zaxira protsedura modelga qaytadi (bo'sh ekran bo'lmasligi uchun).

@@ -1,6 +1,6 @@
 window.SLAUGHTER_FIREBASE = {
   apiKey: "AIzaSyCg_c9SqqgvEiZLS69UM54Iuh6tQldZ6AE",
-  authDomain: "://firebaseapp.com",
+  authDomain: "slaughter-game.firebaseapp.com",
   projectId: "slaughter-game",
   storageBucket: "slaughter-game.firebasestorage.app",
   messagingSenderId: "434049533343",
