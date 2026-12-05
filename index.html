@@ -339,6 +339,7 @@ a.cut{display:inline-flex;align-items:center;justify-content:center;text-decorat
 #menu,#profile{touch-action:pan-y}#menu{cursor:grab}
 #pidLogin{display:block;margin:8px auto 0;padding:9px 14px;font:800 12px/1.1 system-ui,sans-serif;letter-spacing:.05em;animation:pgl 1.6s ease-in-out infinite}.stat.pid #pPid{font-size:clamp(18px,3.2vmin,30px)}@keyframes pgl{50%{filter:brightness(1.35);transform:scale(1.04)}}
 #days .ucpile{display:flex;flex-wrap:wrap;justify-content:center;max-width:120px;margin:auto}.ucpile i{display:block;width:38px;height:38px;margin:-7px -4px;background:var(--ucimg) 0 0/1600% 100% no-repeat;animation:ucspin 1.5s steps(15) infinite}
+#kbanner strong{font-size:clamp(20px,3.8vmin,36px);letter-spacing:.04em;text-shadow:0 0 14px #ffcb45aa,0 2px 0 #000}
 </style></head><body>
 <canvas id="game"></canvas>
 
@@ -347,7 +348,7 @@ a.cut{display:inline-flex;align-items:center;justify-content:center;text-decorat
 <div id="topbar" hidden>
   <button id="btnHome" aria-label="Bosh sahifa"><span class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3C13 3 5 11 5 21c0 6 3 10 7 12v7l5-2 2 6 3-5 2 6 2-6 3 5 2-6 5 2v-7c4-2 7-6 7-12C43 11 35 3 24 3z" fill="currentColor"/><path d="M10 21l11 2c0 6-3 8-7 7s-5-4-4-9zm28 0l-11 2c0 6 3 8 7 7s5-4 4-9zM24 27l4 8-4-2-4 2z" fill="#14080a"/></svg><b>SLAUGHTER</b></span></button>
   <nav><button id="btnDaily">MUKOFOTLAR</button><button id="btnShop">ARSENAL</button><button id="btnProfile">PROFIL</button><button id="btnSettings">SOZLAMALAR</button></nav>
-  <div class="mechip"><button id="btnAccount"><img id="avatar" alt="" hidden><i id="avph"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3C13 3 5 11 5 21c0 6 3 10 7 12v7l5-2 2 6 3-5 2 6 2-6 3 5 2-6 5 2v-7c4-2 7-6 7-12C43 11 35 3 24 3z" fill="currentColor"/><path d="M10 21l11 2c0 6-3 8-7 7s-5-4-4-9zm28 0l-11 2c0 6 3 8 7 7s5-4 4-9zM24 27l4 8-4-2-4 2z" fill="#14080a"/></svg></i><span id="who">KIRISH</span></button>
+  <div class="mechip"><button id="btnAccount"><img id="avatar" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" hidden><i id="avph"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3C13 3 5 11 5 21c0 6 3 10 7 12v7l5-2 2 6 3-5 2 6 2-6 3 5 2-6 5 2v-7c4-2 7-6 7-12C43 11 35 3 24 3z" fill="currentColor"/><path d="M10 21l11 2c0 6-3 8-7 7s-5-4-4-9zm28 0l-11 2c0 6 3 8 7 7s5-4 4-9zM24 27l4 8-4-2-4 2z" fill="#14080a"/></svg></i><span id="who">KIRISH</span></button>
   <div class="money"><span class="uc" id="ucBal">0</span></div></div>
 </div>
 
@@ -356,7 +357,7 @@ a.cut{display:inline-flex;align-items:center;justify-content:center;text-decorat
   <section id="home">
     <div class="homeside">
       <div class="rankline"><b id="lvl">LV 1</b><i><u id="xpbar"></u></i><span id="stats"></span></div>
-      <button id="mapCard"><img id="mapImg" alt=""><span id="mapName"></span></button>
+      <button id="mapCard"><img id="mapImg" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><span id="mapName"></span></button>
       <button id="btnFriends" class="cut">DO'STLAR</button>
       <button id="btnPlay" class="cut red">O'YNASH</button>
     </div>
@@ -1010,7 +1011,7 @@ const GLB=(()=>{
     while(active<3&&queue.length){
       const path=queue.shift(), rec=cache.get(path); active++; stat.load++; badge();
       const done=()=>{active--;stat.load--;badge();pump();};
-      let to=setTimeout(()=>{if(rec.state==='load'){rec.state='fail';stat.fail++;console.warn('GLB vaqt tugadi:',path);done();rec.state='fail';}},90000);
+      const expire=()=>{if(rec.state==='load'){rec.state='fail';stat.fail++;console.warn('GLB vaqt tugadi:',path);done();rec.state='fail';dirtyT=performance.now();}}; let to=setTimeout(expire,45000); setTimeout(expire,150000);
       try{
         getLoader().load(url(path),gltf=>{
           if(rec.state!=='load')return; clearTimeout(to);
@@ -1018,7 +1019,7 @@ const GLB=(()=>{
           prep(path,gltf.scene);
           rec.scene=gltf.scene; rec.anims=gltf.animations||[]; rec.state='ok'; stat.ok++; dirtyT=performance.now(); done();
           for(const f of listeners.slice()){try{f(path);}catch(e){console.error(e);}}
-        },undefined,err=>{if(rec.state!=='load')return;clearTimeout(to);rec.state='fail';stat.fail++;dirtyT=performance.now();console.warn('GLB topilmadi:',path);done();for(const f of listeners.slice()){try{f(path,true);}catch(e){console.error(e);}}});
+        },xhr=>{if(xhr&&xhr.total)rec.p=xhr.loaded/xhr.total;clearTimeout(to);to=setTimeout(expire,45000);},err=>{if(rec.state!=='load')return;clearTimeout(to);rec.state='fail';stat.fail++;dirtyT=performance.now();console.warn('GLB topilmadi:',path);done();for(const f of listeners.slice()){try{f(path,true);}catch(e){console.error(e);}}});
       }catch(e){clearTimeout(to);rec.state='fail';stat.fail++;done();}
     }
   }
@@ -1086,7 +1087,8 @@ const GLB=(()=>{
   // 'dead': model yuklanmaydi (o'chirilgan yoki hammasi topilmadi) -> faqat shunda zaxira shakl ko'rsatiladi
   const dead=paths=>!enabled||paths.every(p=>{const c=cache.get(p);return c&&c.state==='fail';});
   const pending=paths=>enabled&&!paths.some(p=>{const c=cache.get(p);return c&&c.state==='ok';})&&!dead(paths);
-  return {enabled,BASE,get,first,clone,fitGun,fitHeight,tint,gold,box,stat,badge,onReady:f=>listeners.push(f),verts,FIX,url,orientGun,dead,pending};
+  const prog=p=>{const c=cache.get(p);return !c?0:(c.state==='ok'||c.state==='fail')?1:(c.p||.03);};
+  return {prog,enabled,BASE,get,first,clone,fitGun,fitHeight,tint,gold,box,stat,badge,onReady:f=>listeners.push(f),verts,FIX,url,orientGun,dead,pending};
 })();
 // Qurol -> GLB fayllar (birinchi mavjud nomzod ishlatiladi)
 const GLB_GUN={
@@ -1374,7 +1376,7 @@ W.push(
  {id:'dbarrel',name:'TWIN qo\'shaloq miltiq',short:'TWIN',dmg:19,pellets:10,rate:.28,mag:2,res:30,reload:1.9,spread:.085,kick:.09,move:1.04,primary:1,price:700,info:'Ikki stvol · halokatli',snd:'shotgun'}
 );
 W.push(
- {id:'deagle',name:'OLTIN DESERT EAGLE',short:'DEAGLE',dmg:63,rate:.32,mag:7,res:49,reload:1.5,spread:.01,kick:.055,move:1.03,secondary:1,gift:'Welcome Pack',fixedSkin:4,info:'Eksklyuziv oltin to\'pponcha'},
+ {id:'deagle',name:'OLTIN DESERT EAGLE',short:'DEAGLE',dmg:63,rate:.32,mag:7,res:35,reload:1.5,spread:.01,kick:.055,move:1.03,secondary:1,gift:'Welcome Pack',fixedSkin:4,info:'Eksklyuziv oltin to\'pponcha'},
  {id:'neonblade',name:'NEON QASOS pichog\'i',short:'NEON',dmg:78,rate:.4,mag:0,res:0,range:2.5,spread:0,kick:0,move:1.18,melee:1,gift:'7-kun sovrini',fixedSkin:3,info:'Maxsus pichoq skini'}
 );
 { // nomlar, narxlar (tanga) va kerakli daraja
@@ -1392,10 +1394,10 @@ W.push(
   set('cheytac',{name:'AWM GODZILLA',short:'GODZILLA'}); set('bayonet',{name:'SVARTE Troll pichog\'i',short:'SVARTE'}); set('deagle',{special:1});
 }
 W.push(
- {id:'m416fool',base:'rifle',name:'M416 FOOL (animatsiyali)',short:'M416 FOOL',dmg:33,rate:.085,mag:30,res:150,reload:1.9,spread:.012,kick:.011,auto:1,move:1,primary:1,price:9000,lvl:9,special:1,info:'Maxsus avtomat · eng aniq va tez'},
+ {id:'m416fool',base:'rifle',name:'M416 FOOL (animatsiyali)',short:'M416 FOOL',dmg:33,rate:.085,mag:30,res:120,reload:1.9,spread:.012,kick:.011,auto:1,move:1,primary:1,price:9000,lvl:9,special:1,info:'Maxsus avtomat · eng aniq va tez'},
  {id:'m4glacier',base:'rifle',name:'M4 GLACIER',short:'GLACIER',dmg:32,rate:.09,mag:30,res:150,reload:1.9,spread:.013,kick:.011,auto:1,move:1,primary:1,price:8000,lvl:8,special:1,info:'Muzli maxsus M4'},
  {id:'glassqueen',base:'rifle',name:'M4A4 GLASS QUEEN',short:'GLASS QUEEN',dmg:31,rate:.092,mag:30,res:150,reload:2,spread:.014,kick:.012,auto:1,move:1,primary:1,price:6500,lvl:7,info:'Shisha malika · yengil M4A4'},
- {id:'cyber',base:'cheytac',name:'AWP CYBER (afsonaviy)',short:'AWP CYBER',dmg:190,rate:1.45,mag:5,res:20,reload:3,spread:.06,kick:.08,scope:1,move:.88,primary:1,price:24000,lvl:14,special:1,info:'Eng kuchli afsonaviy snayper'},
+ {id:'cyber',base:'cheytac',name:'AWP CYBER (afsonaviy)',short:'AWP CYBER',dmg:190,rate:1.45,mag:5,res:25,reload:3,spread:.06,kick:.08,scope:1,move:.88,primary:1,price:24000,lvl:14,special:1,info:'Eng kuchli afsonaviy snayper'},
  {id:'usps',base:'pistol',name:'USP-S 200IQ',short:'USP-S',dmg:31,rate:.14,mag:12,res:84,reload:1.3,spread:.008,kick:.014,move:1.05,secondary:1,price:3500,lvl:5,info:'Susturgichli aniq to\'pponcha'},
  {id:'katana',base:'karambit',name:'RENGOKU KATANA (olov)',short:'KATANA',dmg:100,rate:.5,mag:0,res:0,range:3.1,spread:0,kick:0,move:1.14,melee:1,price:15000,lvl:12,special:1,glow:0xff5a1e,info:'Olovli qilich · eng kuchli sovuq qurol'}
 );
@@ -1766,9 +1768,10 @@ startMatch=function(mode,welcome){
   const box=$('#loading'); box.hidden=false; $('#loadMap').textContent=(MAP_NAMES[m]||'').toUpperCase(); $('#tip').textContent='Xarita 3D modeli yuklanmoqda…'; $('#mapBar').style.width='8%';
   const t0=performance.now(); clearInterval(window.__mapWait);
   window.__mapWait=setInterval(()=>{
-    const done=mapFiles(m).filter(f=>GLB.first([f])).length, all=mapFiles(m).length, dt=performance.now()-t0;
-    $('#mapBar').style.width=Math.min(95,8+done/all*80+Math.min(7,dt/6000))+'%';
-    if(done===all||dt>45000||(GLB.stat.fail>0&&GLB.stat.load===0&&dt>4000)){clearInterval(window.__mapWait);box.hidden=true;_startMatchBase(mode,welcome);}
+    const fl=mapFiles(m), done=fl.filter(f=>GLB.first([f])).length, all=fl.length, dt=performance.now()-t0, fin=fl.filter(f=>GLB.prog(f)>=1).length;
+    const pr=Math.min(99,Math.round(fl.reduce((s,f)=>s+GLB.prog(f),0)/all*100));
+    $('#mapBar').style.width=Math.max(pr,Math.min(30,dt/400))+'%'; $('#tip').textContent='Xarita 3D modeli yuklanmoqda… '+pr+'%';
+    if(done===all||fin===all||dt>30000||(GLB.stat.fail>0&&GLB.stat.load===0&&dt>4000)){clearInterval(window.__mapWait);$('#mapBar').style.width='100%';box.hidden=true;_startMatchBase(mode,welcome);}
   },200);
 };
 
@@ -3711,7 +3714,7 @@ function renderPreview(dt){
   SHOP.t+=dt; if(SHOP.drag===null)SHOP.spin+=dt*.55;
   const asp=innerWidth/innerHeight, narrow=asp<1.15;
   if(SHOP.fake){SHOP.main.rotation.y=Math.sin(SHOP.spin*.6)*1.2+.35;poseSoldier(SHOP.fake,dt);SHOP.fake.mesh.rotation.y=SHOP.spin*.7;}
-  else{SHOP.main.rotation.y=-Math.PI/2-.3+Math.sin(SHOP.t*.7)*.32+(SHOP.dspin||0);SHOP.main.position.set(SHOP.side&&!narrow?.18:0,Math.sin(SHOP.t*1.6)*.03,0);SHOP.main.rotation.z=.08;
+  else{SHOP.main.rotation.y=-Math.PI/2-.35+Math.sin(SHOP.t*.55)*1.0+(SHOP.dspin||0);SHOP.main.position.set(SHOP.side&&!narrow?.18:0,Math.sin(SHOP.t*1.6)*.03,0);SHOP.main.rotation.z=.08;
     if(SHOP.side){SHOP.side.visible=!narrow;SHOP.side.position.set(-.82,-.05+Math.sin(SHOP.t*1.3+1)*.03,-.35);SHOP.side.rotation.y=-Math.PI/2-.3+Math.sin(SHOP.t*.5)*.3;}}
   SHOP.scene.userData.rings.forEach((r,i)=>r.rotation.z=SHOP.t*(i%2?-.7:.45)+i);
   const c=SHOP.cam, d=SHOP.dist*(asp<1.5?Math.min(1.5,1.5/asp):1); c.aspect=asp; c.position.set(0,SHOP.look[1]+d*.13,d); c.lookAt(...SHOP.look); c.updateProjectionMatrix();
@@ -4089,7 +4092,7 @@ const mapThumb=i=>MAP_PV[i]||(typeof MAP_THUMBS!=='undefined'&&MAP_THUMBS[i]?MAP
 function pickMap(i){$('#map').value=i;save();buildMap(i);drawMenuBits();}
 function drawLobby(){
   const sel=+$('#map').value, team=+$('#team').value, row=$('#mapRow');
-  if(!row.children.length)MAP_NAMES.forEach((n,i)=>{if(!REAL_MAPS.includes(i))return;const b=el('button'),img=el('img');img.src=mapThumb(i);img.alt='';b.append(img,el('span',n));b.dataset.map=i;b.onclick=()=>pickMap(i);row.append(b);});
+  if(!row.children.length)MAP_NAMES.forEach((n,i)=>{if(!REAL_MAPS.includes(i))return;const b=el('button'),img=el('img');img.src=mapThumb(i);img.alt='';img.onerror=()=>{img.style.visibility='hidden';};b.append(img,el('span',n));b.dataset.map=i;b.onclick=()=>pickMap(i);row.append(b);});
   [...row.children].forEach(b=>b.classList.toggle('on',+b.dataset.map===sel));
   const al=+$('#allies').value, en=+$('#enemies').value;
   for(const t of [0,1]){
@@ -4179,7 +4182,7 @@ function drawHud(dt){
   const w=WS(m.w);
   setTxt('#wname',P.reload>0?'O\'QLANMOQDA…':w.name);
   const ammo=w.mag?`${P.ammo[m.w]}|${P.res[m.w]}`:'—';
-  if(hudCache.ammo!==ammo){hudCache.ammo=ammo;const a=$('#ammov');a.textContent='';if(w.mag){a.append(el('span',String(P.ammo[m.w])),el('small',' / '+P.res[m.w]));a.classList.toggle('low',P.ammo[m.w]<=w.mag*.25);}else{a.textContent='—';a.classList.remove('low');}}
+  if(hudCache.ammo!==ammo){hudCache.ammo=ammo;const a=$('#ammov');a.textContent='';if(w.mag){a.append(el('span',String(P.ammo[m.w])),el('small',' / '+P.res[m.w]));a.classList.toggle('low',P.ammo[m.w]<=w.mag*.25);}else{a.textContent='∞';a.classList.remove('low');}}
   setTxt('#nades',nadeCount()+'x'); setTxt('#medHud',PROFILE.stock.medkit+'x'); $('#nadeBox').classList.toggle('smoke',nadeKind()==='smoke');
   setTxt('#medN',String(PROFILE.stock.medkit)); setTxt('#armN',String(PROFILE.stock.armor)); setTxt('#enN',String(PROFILE.stock.energy||0)); setTxt('#nadeN',String(nadeCount()));
   setTxt('#s0',String(G.score[0])); setTxt('#s1',String(G.score[1])); setTxt('#clock',mmss(G.clock));
@@ -4583,8 +4586,14 @@ function enterVeh(v,m){
 function exitVeh(){
   const v=P.veh,m=me(); if(!v)return; P.veh=null; v.drv=null; v.sp=0;
   if(m){const c=Math.cos(v.yaw),s=Math.sin(v.yaw);
-    for(const [dx,dz] of [[c*1.9,-s*1.9],[-c*1.9,s*1.9],[0,0]]){if(!overlaps(v.x+dx,m.y+.02,v.z+dz,.35,1.75)){m.x=v.x+dx;m.z=v.z+dz;break;}}
-    m.y=0;m.vy=0;m.yaw=v.yaw;}
+    const R0=v.T.len*.5+.6; let put=false;
+    for(const rad of [R0,R0+1,R0+2,R0+3.5])for(const [dx,dz] of [[c,-s],[-c,s],[-s,-c],[s,c],[c*.7-s*.7,-s*.7-c*.7],[-c*.7-s*.7,s*.7-c*.7],[c*.7+s*.7,-s*.7+c*.7],[-c*.7+s*.7,s*.7+c*.7]]){
+      const px=v.x+dx*Math.min(rad,R0+.9*(rad-R0>0?1:0)+(rad-R0)), pz=v.z+dz*rad; if(put)break;
+      if(Math.abs(px)<SIZE-1&&Math.abs(pz)<SIZE-1&&!overlaps(px,(v.y||0)+.02,pz,.35,1.75)){m.x=px;m.z=pz;put=true;}
+    }
+    if(!put){m.x=v.x;m.z=v.z;m.y=(v.y||0)+2.2;}      // joy topilmasa mashina ustiga chiqadi, ichida qolmaydi
+    else m.y=v.y||0;
+    m.vy=0;m.yaw=v.yaw;}
   if(P.vm)P.vm.visible=true; engineStop(); sendVeh(v,0); SFX.equip();
 }
 function tryVeh(){const m=me();if(!m||!m.alive)return false;if(P.veh){exitVeh();return true;}const v=EX.nearVeh;if(v&&!v.drv){enterVeh(v,m);return true;}return false;}
@@ -4739,7 +4748,7 @@ $$('[data-a]').forEach(b=>b.addEventListener('click',()=>{
   else if(a==='account'){$('#settings').hidden=true;saveSettings();openAccount();}
   else if(a==='unaccount')$('#account').hidden=true;
   else if(a==='undaily'){$('#daily').hidden=true;navMark(view==='profile'?'btnProfile':'');}
-  else if(a==='unwelcome')$('#welcome').hidden=true;
+  else if(a==='unwelcome'){$('#welcome').hidden=true;PROFILE.uc=Math.max(PROFILE.uc,1200);PROFILE.pro=true;if(!PROFILE.weapons.includes('deagle'))PROFILE.weapons.push('deagle');saveProfile();try{pushCloud();}catch(_){}refreshAccount();}
   else if(a==='unadmin')$('#adminPanel').hidden=true;
   else if(a==='pause'){openPanel('pause');}
   else if(a==='full')fullscreen();

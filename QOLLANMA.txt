@@ -50,3 +50,11 @@ F) BILIB QO'YING
 - Modellar PUBG Mobile / Standoff 2 asosidagi: ommaviy yoki tijoriy chiqarishda mualliflik huquqiga e'tibor bering.
 - Askar modellari qotib turgan (T-pose) holatda: repodagi fayllarda skelet animatsiyasi yo'q.
 - 3D model yuklanmasa, o'yin zaxira protsedura modelga qaytadi (bo'sh ekran bo'lmasligi uchun).
+
+=== v9.1 ===
+- Yuklash: har bir GLB uchun xato/timeout himoyasi; 404 yoki katta-kichik harf xatosida zaxira 3D shakl yasaladi, "Qurollar tayyorlanmoqda"/"Xarita yuklanmoqda" 0% da qotmaydi (haqiqiy % ko'rsatiladi, 30 s dan keyin bar 100%).
+- Timeout endi yuklanish jarayoniga qarab yangilanadi (45 s qotish / 150 s maksimum).
+- Melee qurollar (Katana, Kunai...) o'q-dori: ∞. Zaxira: Desert Eagle 7/35, M416 30/120, AWP 5/25.
+- "QABUL QILDIM" 1 200 UC + oltin Desert Eagle + [PRO] ni darhol saqlaydi.
+- Transport tushganda xavfsizroq joy tanlanadi.
+- sw.js kesh: slaughter-v9-1. Yangilanishdan keyin Ctrl+F5.
