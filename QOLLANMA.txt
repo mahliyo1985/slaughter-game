@@ -1,4 +1,4 @@
-SLAUGHTER v7 — QO'LLANMA
+SLAUGHTER v8 — QO'LLANMA
 
 A) YUKLASH (GitHub Pages)
 1. ZIP ni oching. Fayllar: index.html, config.js, sw.js, manifest.json, icon-192.png, icon-512.png, firestore.rules.
@@ -20,12 +20,15 @@ C) CREATOR / ADMIN (bobur_prime)
 - Har o'yinchining ID si (500101 dan) Profil oynasida, "Nusxalash" tugmasi bilan.
 - Do'kon -> "ADMIN ORQALI UC OLISH" -> https://t.me/bo1_prime
 
-D) YANGI
-- UC yagona valyuta. Boshlang'ich 50 000 UC.
-- Haqiqiy GLB: qurollar, qo'llar, askarlar, 5 ta GLB xarita (Cho'l qal'asi, Tungi baza, Qorli qishloq, Vayrona shahar, Erangel Maydoni).
-- Air Drop (parashyutli quti, E yoki DROP tugmasi), transport (Tungi baza, Qorli qishloq, Vayrona shahar: E yoki MINISH/TUSHISH),
-  Molotov, Energetik (X / 7), Medkit (H).
-- Maxsus bo'lim va 7 kunlik sovrinlarda M4 Glacier, Katana, Golden Deagle va boshqalar.
+D) v8 YANGILIKLARI
+- Qo'llar: faqat bitta juft first_person_arms.glb. Soxta (kod bilan yasalgan) qo'l, qurol va xarita devorlari GLB yuklanguncha chizilmaydi; faqat GLB yuklanmasa (internet yo'q) zaxira ko'rinadi.
+- Qurollar: GLB stvoli oldinga qaraydi. Agar sizning brauzeringizda qurol teskari turib qolsa: config.js ga  window.SLAUGHTER_GUN_FLIP=true;  qo'shing (yoki manzilga ?flip=1 yozing) - barcha qurollar 180 daraja buriladi.
+- Xaritalar: dust2, harbiy baza, qorli qishloq, sanoat zonasi, Erangel (haqiqiy Erangel uylari). Xarita tanlovida faqat haqiqiy GLB xaritalar. Uylar mesh-by-mesh to'qnashuv: eshik, zinapoya va 2-qavatga chiqish mumkin (zinapoyalar uyning tashqarisida, PUBG uslubida).
+- TRANSPORT: Arsenal -> TRANSPORT. Mototsikl 1500, Sci-Fi 3500, Hover 5000, Bugatti 8000 UC. Sotib olgach TANLASH. Jangda "TRANSPORT CHAQIRISH" tugmasi (kompyuterda Y) yoningizga tushiradi; E yoki MINISH/TUSHISH. Sotib olmaganlar chaqira olmaydi; bobur_prime da hammasi ochiq. Xarita ustida oldindan turgan mashinalar olib tashlandi.
+- AIR DROP: parashyutda tushadi, tutun va qizil nur chiqaradi (do'stlar o'yinida ham). "DROP OCHISH" (E): TEKIN AWP Cyber, M416 Fool, M4 Glacier, Titan LMG (1-tugma bilan almashtiriladi), Medkit x3, Energetik x3, Granata x3, Level 3 shlem. Ichida transport yo'q.
+- Boshlang'ich UC: 1 200. Yangi o'yinchiga 500101 dan boshlanuvchi O'yinchi ID darhol beriladi (Firebase sekin bo'lsa vaqtincha ID, keyin Firestore'ga yoziladi).
+- sw.js keshi: slaughter-v8 (eski kesh avtomatik o'chadi).
+- UC yagona valyuta. Maxsus bo'lim va 7 kunlik sovrinlarda M4 Glacier, Katana, Golden Deagle va boshqalar.
 
 E) BOSHQARUV
 WASD · sichqoncha · chap tugma otish · o'ng tugma pritsel · R o'qlash · Space sakrash · C cho'kish · E drop/transport · G granata · H medkit · V zirh · X energetik · F qurol ko'rish
