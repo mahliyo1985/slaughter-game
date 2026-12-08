@@ -58,3 +58,98 @@ F) BILIB QO'YING
 - "QABUL QILDIM" 1 200 UC + oltin Desert Eagle + [PRO] ni darhol saqlaydi.
 - Transport tushganda xavfsizroq joy tanlanadi.
 - sw.js kesh: slaughter-v9-1. Yangilanishdan keyin Ctrl+F5.
+
+=== v9.2 (faqat 3 ta masala) ===
+1. Lobby: GLB kelguncha protsedura taktik askar darhol ko'rinadi, GLB tayyor bo'lgach almashadi. Bitta qurol, 360 daraja aylantirish saqlangan.
+2. Qurollar: P90 modelidagi ortiqcha qismlar o'lchamni buzardi (tuzatildi); M249 va CETME 180 daraja burildi. Barcha 29 qurol yon ko'rinishda tekshirildi, stvol -Z (oldinga).
+3. Arsenal: GLB kelguncha yoki 404 bo'lsa, protsedura 3D qurol darhol chiziladi, kartochkalar bo'sh qolmaydi.
+sw.js kesh: slaughter-v9-2. Yangilangach Ctrl+F5.
+
+=== v10 ===
+- Sun'iy qurol/askar GLB kelguncha HECH QACHON ko'rsatilmaydi: kartochka va katta ko'rinishda progress (%) chiqadi, lobbida "PERSONAJ YUKLANMOQDA %".
+- Fayl 404 bo'lsa: kartochkada "Model topilmadi"; faqat jang ketayotganda o'yin buzilmasligi uchun favqulodda zaxira shakl.
+- Ishga tushganda GitHub API (git/trees/main?recursive=1) orqali barcha .glb yo'llari olinadi (6 soat keshlanadi, zaxira ro'yxat ichida). URL katta-kichik harfga bardoshli.
+- Lobbi uchun personaj, qo'l va tanlangan qurol yuklash navbatida birinchi.
+- sw.js kesh: slaughter-v10.
+
+=== v11 ===
+- Sun'iy qurol, odam va qo'l geometriyasi endi YARATILMAYDI (Box/Cylinder/Sphere/Capsule/Extrude/Lathe chaqiruvlari bo'sh langarga aylantirilgan). Faqat GLB chiziladi.
+- GitHub'dan o'chirilgan fayllar (tactical_officer.glb, pubg_mobile_s2_outfit.glb) uchun so'rov yuborilmaydi; shunday qurol/skin/transport Arsenal ro'yxatidan chiqariladi. GitHub API ro'yxati yangilansa avtomatik qayta tekshiriladi.
+- Lobby/Profil: uzun qurol = ikki qo'l, diagonal (stvol pastga va o'ngga); pistolet va pichoq = faqat o'ng qo'l, chap qo'l pastda. Granata/transport tanlansa asosiy qurol qoladi.
+- sw.js kesh: slaughter-v11.
+
+=== v12 ===
+- Qurol o'qi: bbox usuliga qo'shimcha PCA tekshiruvi (6-34 daraja qiyshiqlik avtomatik to'g'rilanadi). Arsenalda aylanish burchagi kamaytirildi (stvol kameraga qaramaydi).
+- Sovuq qurollar: takroriy NAYZA M9 (Svarte troll) Arsenaldan chiqarildi.
+- Taktik kiyim: Jamoa formasi, O'rmon, Cho'l, Qishki, Tungi operator ro'yxatdan chiqarildi (faqat GLB skinlar).
+- Skeletli GLB personajlar (Hitman "Crown"): upperarm/lowerarm suyaklari IK bilan jangovar pozaga bukiladi. Uzun qurol ikki qo'l, pistolet/pichoq bir qo'l.
+- sw.js kesh: slaughter-v12.
+
+=== v13 ===
+- Har bir qurol uchun GLB geometriyasidan dastak (o'ng qo'l) va oldingi tutqich (chap qo'l) nuqtalari hisoblanadi (GRIP_T jadvali, config.js orqali window.SLAUGHTER_GRIP bilan o'zgartiriladi).
+- Lobby, profil va 1-shaxs qo'llari shu nuqtalarga qo'yiladi.
+- Qurol yo'nalishi bo'yicha 29 qurol audit qilindi (o'lcham, old/orqa kesim yuzasi, dastak siljishi): hammasida uzun o'q Z, stvol -Z.
+- sw.js kesh: slaughter-v13.
+
+--- v14 (grafika auditi: faqat jangovar bo'lmagan 3D) ---
+1) Minora/sisterna kupollari (SphereGeometry phiLength=7 > 2*PI) -> to'liq aylana (Math.PI*2): ustma-ust tushgan yoy va chok z-fighting yo'qoldi (lobbi minoralari + 2 ta xarita kupoli).
+2) Lobbi kamerasi keng ekranda (asp>1.3): personaj oyoq kiyimi pastdan kesilardi -> kamera 1.05, nishon 0.97 (portret rejim o'zgarmadi).
+Boshqa hech narsa (qurol, jang, multiplayer, Firebase) o'zgarmadi.
+
+--- v15 (xarita yuklash poygasi) ---
+1) GLB.settled(): faqat parse tugagan (ok) yoki xato (fail) holat "tayyor". Yuklab olish 100% bo'lishi endi tayyor hisoblanmaydi.
+2) startMatch kutishi: barcha xarita fayllari tayyor bo'lguncha (yoki 90 s) kutadi; indikator "yuklanmoqda X%" -> "qayta ishlanmoqda (n/m)".
+3) lateMap(): xarita GLB si kech tugasa, lobbida yoki yakka (solo) o'yinda xarita qayta quriladi (o'yinchilar spawn ga qaytariladi). Ko'p o'yinchili o'yinda geometriya almashtirilmaydi.
+4) Erangel: yuklanmagan uy jim o'tkazib yuborilmaydi (konsolga ogohlantirish); to'liq (9/9) bo'lmasa qayta quriladi.
+5) buildMap: MAPX.info eski xaritadan qolmaydi; GLB qurilishi yarim xato bo'lsa qo'shilgan meshlar olib tashlanadi.
+O'rnatish: GitHub repo (slaughter-game) da index.html, sw.js ni almashtiring, Ctrl+F5.
+
+--- v16 (teskari qurollar) ---
+Yon ko'rinish renderida m4a1 bilan solishtirib, vertikal ag'darilgan (magazin/dastak tepada, durbin pastda) qurollar stvol o'qi atrofida 180 gradus aylantirildi (FIX/BUILTIN, rotZ:180):
+M4 Glacier, M4A4 Glass Queen, M416 Fool, AWP Cyber, AWM, AK-47, CETME LV-S, SPAS-12 (Avto + Twin), FAMAS Stinger, Colt Anaconda, AWM Godzilla.
+Colt Anaconda (rotX -19) va M416 Fool (rotX -13) stvoli pastga qiyshiq edi, tekislandi.
+Sozlash kerak bo'lsa config.js: window.SLAUGHTER_GLB_FIX={'fayl.glb':{rotZ:180}}
+
+--- v17 ---
+1) Mossberg 500 (shotgun): stvol o'qi atrofida 180 gradus aylantirildi (rotZ:180) - qo'ndoq pastga, endi to'g'ri.
+2) Skinlar (Wraith Lord, Scout OP, Pharaoh): qo'l geometriyasi elita askar kabi 2 suyakli IK bilan egildi - qurolni ikki qo'llab tutadi (faqat qo'llar o'zgardi). Hitman Crown suyak IK bilan avvaldan tutardi.
+3) Scout OP orqasi bilan turgan edi - 180 gradus burildi.
+4) UC: faqat yuklangan uc_pubg_mobile_currency_3d_model.glb ishlatiladi (tanga olib tashlandi). Model qimirlamaydi; faqat yorug'lik supuriladi, material porlaydi va uchqunlar charaqlaydi.
+O'rnatish: GitHub repo da index.html, sw.js ni almashtiring, Ctrl+F5.
+
+--- v18 (xaritalar) ---
+1) Birinchi xarita "Cho'l qal'asi" -> "Dust 2" deb o'zgartirildi.
+2) Ichkarida o'ynash (CS 1.6 kabi): modelning haqiqiy pol izi hisoblanadi, polidan tashqari hamma joy ko'rinmas devor bilan yopiladi. Jamoalar xarita ichidagi ikki qarama-qarshi chekkadan boshlanadi (avval Dust 2 ning tashqarisidagi qumda turardi).
+3) To'qnashuv panjarasi 0.5 m -> 0.25 m: devorlar yupqa, tor yo'laklar va eshiklardan o'tsa bo'ladi. Botlar uchun yo'l katakchasida bo'sh nuqta qidiriladi.
+4) O'zim yasagan/chizgan hamma narsa olib tashlandi: protsedurali zonalar (Konteyner porti, O'rmon lageri va boshqa rekvizitlar), devor/manzara, chizilgan xarita rasmlari (Erangel rasmi ham). Faqat GitHub repodagi GLB xaritalar (Dust 2, Tungi baza, Qorli qishloq, Vayrona shahar, Erangel) va ularning haqiqiy renderlari qoladi.
+5) Model hali yuklanmagan bo'lsa: sahna yo'q, faqat tekis kulrang pol va ko'rinmas chegara.
+O'rnatish: GitHub repo da index.html, sw.js ni almashtiring, Ctrl+F5.
+
+=== v19 ===
+Xaritalar (Dust 2, Tungi baza, Qorli qishloq, Vayrona shahar, Erangel): 3D pollar, zinapoyalar va pandus to'qnashuvi,
+balandlikni biluvchi bot yo'llari, balandlik bilan spawn nuqtalari, yupqa pol plitalari (bosh ustidagi bo'shliq).
+Dust 2 ning ayrim xonalari asosiy yo'ldan ajralgan (botlar u yerga bormaydi).
+
+=== v20 ===
+- Personaj bo'yi har xaritaga moslandi: Dust 2 x0.8, Tungi baza x1.0, Vayrona shahar x0.65, Erangel x0.9
+  (to'qnashuv, ko'z balandligi, bot modeli, o'q tegish zonasi, sakrash).
+- Qorli qishloq olib tashlandi.
+- Raqib botlar 0 bo'lsa ham o'yin boshlanadi (lobbidagi "RAQIB BOTLAR" slayderini 0 ga qo'ying).
+- Erangel: botlar yo'li balandlikni hisobga oladi; xarita chegarasidan chiqib bo'lmaydi.
+
+=== v21 ===
+- Personaj bo'yi yanada kichraytirildi: Dust 2 x0.6, Tungi baza x0.85, Vayrona shahar x0.5, Erangel x0.7. Yugurish tezligi ham bo'yga moslandi.
+- Dust 2: modelning pastki qismlari (chuqurlar, pastki yo'laklar) endi kesilmaydi, oqarib ko'rinadigan bo'sh joylar yo'q (materiallar ikki tomonlama).
+- Dust 2: pastda ko'rinmas pol yo'q, haqiqiy balandliklar (pandus, zinapoya) bo'yicha yuriladi.
+- Dust 2 ga ikki qavatli uy qo'shildi (pubg_house_light_baked.glb, pastki-chap katta hovli).
+- Yupqa eshik panjalari / yakka turgan yupqa to'siqlar o'tishni to'smaydi.
+- Erangel uylari: ichki qavatlar bot yo'lida, uy ostidagi "yo'q joy" olib tashlandi.
+- Botlar maqsadni faqat o'zlari yeta oladigan hududdan tanlaydi, to'siqda sakrashadi.
+- Qorli qishloq olib tashlandi.
+
+=== v22 ===
+- Dust 2: qo'shilgan uy olib tashlandi.
+- Dust 2: eshik panjalari (yupqa to'siqlar) yurish yo'lidan olib tashlandi (131 ta). Kamera orqali ko'rib tekshirilmagan.
+- Zonadan chiqib ketish: xarita tashqarisiga chiqsa oxirgi xavfsiz joyga qaytariladi.
+- Snayperda poylaganda qurol ko'rinmaydi.
+- Pistoletdan boshqa qurollarda poylaganda yashil nishon o'chadi, qurolning o'z mo'ljali ko'rinadi.
