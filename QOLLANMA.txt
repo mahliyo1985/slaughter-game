@@ -153,3 +153,19 @@ Dust 2 ning ayrim xonalari asosiy yo'ldan ajralgan (botlar u yerga bormaydi).
 - Zonadan chiqib ketish: xarita tashqarisiga chiqsa oxirgi xavfsiz joyga qaytariladi.
 - Snayperda poylaganda qurol ko'rinmaydi.
 - Pistoletdan boshqa qurollarda poylaganda yashil nishon o'chadi, qurolning o'z mo'ljali ko'rinadi.
+
+=== v23 (CSG 2.0, 1-bosqich: brend) ===
+- SLAUGHTER -> CSG 2.0: sahifa sarlavhasi, favicon, yuklanish ekrani, yuqori logotip, manifest, PWA ikonlari (siz yuborgan rasm).
+- Eski "SLAUGHTER_*" config nomlari config.js bilan mosligi uchun saqlandi, hisoblar (saqlangan ma'lumotlar) o'zgarmadi.
+- 3D modellar va o'yin mantiqiga tegilmadi.
+
+=== v24 (CSG 2.0, 2-bosqich: ikonka interfeysi) ===
+- Yuqori menyu: Bosh sahifa, Kunlik mukofot, Arsenal, Profil, Sozlamalar, Do'stlar — Lucide uslubidagi SVG ikonkalar, ustiga borganda tooltip.
+- O'yin ichi: Stiker, Qurolni ko'rish, Hisob jadvali, Arsenal, Pauza — ikonka + tooltip. Yopish tugmalari SVG.
+- Muhim matnli tugmalar (O'ynash, Davom etish va h.k.) ikonka + yozuv bilan.
+- Missiyalar va Reyting o'yinda mavjud emas, shuning uchun soxta tugma qo'shilmadi.
+- Faqat HTML/CSS o'zgardi; 3D, xarita va o'yin kodiga tegilmadi.
+
+=== v25 (CSG 2.0, 3-bosqich: vizual sayqal, 1-qadam) ===
+- Yorug'lik ekspozitsiyasi (toneMappingExposure 1.12) va yengil kino vinyetkasi.
+- Modellar, xaritalar, qurollar va o'yin mantiqi o'zgarmadi.
